@@ -1,0 +1,67 @@
+  CALL    scripts/checksyscalls.sh
+  CC      my_syscall/my_syscall.o
+  CC      mm/filemap.o
+In file included from ./include/linux/kernel.h:31,
+                 from my_syscall/my_syscall.c:1:
+my_syscall/my_syscall.c: In function ‘__arm64_sys_my_syscall’:
+my_syscall/my_syscall.c:5:16: error: ‘KERN_INF0’ undeclared (first use in this function); did you mean ‘KERN_INFO’?
+    5 |         printk(KERN_INF0 "This is the new system call YuanChunChen implemented.\n");
+      |                ^~~~~~~~~
+./include/linux/printk.h:479:25: note: in definition of macro ‘printk_index_wrap’
+  479 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+my_syscall/my_syscall.c:5:9: note: in expansion of macro ‘printk’
+    5 |         printk(KERN_INF0 "This is the new system call YuanChunChen implemented.\n");
+      |         ^~~~~~
+my_syscall/my_syscall.c:5:16: note: each undeclared identifier is reported only once for each function it appears in
+    5 |         printk(KERN_INF0 "This is the new system call YuanChunChen implemented.\n");
+      |                ^~~~~~~~~
+./include/linux/printk.h:479:25: note: in definition of macro ‘printk_index_wrap’
+  479 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+my_syscall/my_syscall.c:5:9: note: in expansion of macro ‘printk’
+    5 |         printk(KERN_INF0 "This is the new system call YuanChunChen implemented.\n");
+      |         ^~~~~~
+my_syscall/my_syscall.c:5:26: error: expected ‘)’ before string constant
+    5 |         printk(KERN_INF0 "This is the new system call YuanChunChen implemented.\n");
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+./include/linux/printk.h:479:25: note: in definition of macro ‘printk_index_wrap’
+  479 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                         ^~~~
+my_syscall/my_syscall.c:5:9: note: in expansion of macro ‘printk’
+    5 |         printk(KERN_INF0 "This is the new system call YuanChunChen implemented.\n");
+      |         ^~~~~~
+./include/linux/printk.h:479:24: note: to match this ‘(’
+  479 |                 _p_func(_fmt, ##__VA_ARGS__);                           \
+      |                        ^
+./include/linux/printk.h:507:26: note: in expansion of macro ‘printk_index_wrap’
+  507 | #define printk(fmt, ...) printk_index_wrap(_printk, fmt, ##__VA_ARGS__)
+      |                          ^~~~~~~~~~~~~~~~~
+my_syscall/my_syscall.c:5:9: note: in expansion of macro ‘printk’
+    5 |         printk(KERN_INF0 "This is the new system call YuanChunChen implemented.\n");
+      |         ^~~~~~
+make[3]: *** [scripts/Makefile.build:287: my_syscall/my_syscall.o] Error 1
+make[2]: *** [scripts/Makefile.build:555: my_syscall] Error 2
+make[2]: *** Waiting for unfinished jobs....
+  CC      mm/oom_kill.o
+  CC      mm/fadvise.o
+  CC      mm/page-writeback.o
+  CC      mm/readahead.o
+  CC      mm/shmem.o
+  CC      mm/mincore.o
+  CC      mm/mlock.o
+  CC      mm/mmap.o
+  CC      mm/mprotect.o
+  CC      mm/mremap.o
+  CC      mm/msync.o
+  CC      mm/process_vm_access.o
+  CC      mm/mseal.o
+  CC      mm/madvise.o
+  CC      mm/swapfile.o
+  CC      mm/mempolicy.o
+  CC      mm/migrate.o
+  CC      mm/secretmem.o
+  CC      mm/memfd.o
+  AR      mm/built-in.a
+make[1]: *** [/home/jimmy/linux-6.16.2/Makefile:2003: .] Error 2
+make: *** [Makefile:248: __sub-make] Error 2
